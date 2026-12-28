@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, CircleDot, Factory, Menu, MessageCircle, MoveUpRight, PackageCheck, Printer, ShieldCheck, Sparkles, X } from "lucide-react";
-import { imageUrl, navigation, portfolio, processSteps, products, services } from "@/data/site";
+import { imageUrl, navigation, portfolio, processSteps, services } from "@/data/site";
 
 const easing = [0.22, 1, 0.36, 1] as const;
 
@@ -70,16 +70,11 @@ export function AboutSection() {
 }
 
 export function ServicesSection({ compact = false }: { compact?: boolean }) {
-  const officePrintTitles = ["Visiting cards", "Envelopes", "Letterheads", "Notebooks", "Pamphlets & brochures"];
+  const officePrintTitles = ["Visiting cards", "Envelopes", "Pamphlets & brochures"];
   const shown = compact
     ? [...services.slice(0, 3), ...services.filter(service => officePrintTitles.includes(service.title))]
     : services;
   return <section className="section services-section"><div className="container"><div className="section-head-row"><SectionTitle eyebrow="What we do" title={<>Print solutions for<br /><em>every impression.</em></>} copy="From packaging and labels to visiting cards, stationery, brochures and everyday business print, bring us your idea and we’ll help shape what comes next." /><Link href="/services" className="button button-outline desktop-only">Explore all services <ArrowUpRight size={15} /></Link></div><div className="service-grid">{shown.map((service, i) => <Reveal key={service.title} delay={i * .06}><a href={getServiceWhatsAppUrl(service.title)} target="_blank" rel="noreferrer" className="service-card" aria-label={`Ask on WhatsApp about ${service.title}`}><div className="service-image"><Photo id={service.image} alt={`${service.title} — illustrative placeholder image`} width={800} /><span className="service-counter">0{i + 1}</span><span className="service-arrow"><ArrowUpRight size={18} /></span></div><div className="service-meta"><span>{service.category}</span><span>Ask on WhatsApp <ArrowUpRight size={13} /></span></div><h3>{service.title}</h3><p>{service.description}</p></a></Reveal>)}</div><div className="placeholder-note">Service list reflects the requested offering and should be confirmed by AMSG before publication.</div>{compact && <Link href="/services" className="button button-outline mobile-only">Explore all services <ArrowUpRight size={15} /></Link>}</div></section>;
-}
-
-export function ProductsSection({ compact = false }: { compact?: boolean }) {
-  const shown = compact ? products.slice(0, 4) : products;
-  return <section className="section products-section"><div className="container"><div className="section-head-row"><SectionTitle eyebrow="Made to make a mark" title={<>A closer look at<br /><em>what we can print.</em></>} copy="Explore a few of the print formats AMSG can help bring to life. Every project starts with your goals and specifications." /><Link href="/products" className="button button-text desktop-only">View product range <ArrowUpRight size={15} /></Link></div><div className="product-grid">{shown.map((product, i) => <Reveal key={product.title} className={`product-tile product-${product.size}`} delay={i * .05}><a href={getServiceWhatsAppUrl(product.title)} target="_blank" rel="noreferrer" className="product-link" aria-label={`Ask on WhatsApp about ${product.title}`}><div className="product-image"><Photo id={product.image} alt={`${product.title} — illustrative placeholder image`} width={950} /><span className="product-category">{product.category}</span><span className="product-open"><ArrowUpRight size={17} /></span></div><div className="product-title"><h3>{product.title}</h3><span>0{i + 1}</span></div></a></Reveal>)}</div><p className="placeholder-note">Product photography is illustrative only; replace with verified AMSG product photography.</p></div></section>;
 }
 
 export function InfrastructureSection() {
