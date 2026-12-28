@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# local environment files
+.env*
+
+# logs
+*.log
+
+# OS and editor files
+.DS_Store
+.vscode/
+
+# Azure local metadata
+.azure/
