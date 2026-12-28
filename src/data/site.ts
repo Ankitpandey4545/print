@@ -6,7 +6,7 @@ export const navigation = [
 ];
 
 export const services = [
-  { title: "Packaging printing", category: "Boxes & cartons", description: "Custom printed packaging boxes designed to protect products and present your brand with a premium finish.", image: "/print.jpeg", tags: ["Custom cartons", "Premium boxes", "Packaging finishes", "Brand presentation"] },
+  { title: "Custom packaging design", category: "Printed packaging", description: "Printed cosmetic and facial-kit packaging with embossed details, clear product information and premium finishing.", image: "/print3.jpeg", tags: ["Custom cartons", "UV embossing", "Facial kits", "Premium packaging"] },
   { title: "Labels & sleeves", category: "Labels", description: "Clear, detailed product labels and sleeves for consistent branding across every unit.", image: "/print1.jpeg", tags: ["Product labels", "Custom sleeves", "Brand labels", "Bulk printing"] },
   { title: "Commercial printing", category: "Promotional print", description: "Professional printed sheets, brochures and promotional material for campaigns and business communication.", image: "/print2.jpeg", tags: ["Brochures", "Promotional sheets", "Campaign print", "Bulk printing"] },
   { title: "Hardbound & cotton books", category: "Binding", description: "Hardbound book and cloth-finish binding options for refined printed products.", image: "/book.jpg", tags: ["Hardbound", "Cotton finish", "Custom binding", "Premium covers"] },
